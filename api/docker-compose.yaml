@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: ./api/Dockerfile
+    container_name: api
+    ports:
+      - "8000:8000"
+    env_file:
+      - ".env"
+    volumes:
+      - .:/usr/local/app/
+    tty: true
+    stdin_open: true
+    networks:
+      - test_net
+
+networks:
+  test_net:
+    name: test_net
+    external: true

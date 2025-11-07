@@ -1,0 +1,24 @@
+[project]
+name = "database"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "black>=25.9.0",
+    "flake8>=7.3.0",
+    "mypy>=1.18.2",
+    "sqlalchemy>=2.0.44",
+]
+
+[tool.black]
+line-length = 79
+extend-exclude = '.venv'
+
+[tool.mypy]
+exclude = ['.venv']
+warn_unused_configs = true
+pretty = true
+strict = true
+
+[[tool.mypy.overrides]]
+ignore_missing_imports = true
+module = ["db_config", "setuptools"]

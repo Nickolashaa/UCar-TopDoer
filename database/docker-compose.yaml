@@ -1,0 +1,18 @@
+services:
+  postgres_db:
+    image: postgres:16
+    env_file:
+      - .env
+    volumes:
+        - postgresql-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - test_net
+
+volumes:
+    postgresql-data:
+
+networks:
+  test_net:
+    name: test_net
